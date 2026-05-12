@@ -17,7 +17,6 @@ login_manager.login_view = "login"
 client = Groq(api_key="YOUR_GROQ_API_KEY")
 UNSPLASH_ACCESS_KEY = "YOUR_UNSPLASH_ACCESS_KEY"
 
-
 # ─── Database Models ───────────────────────────────────────
 
 class User(UserMixin, db.Model):
