@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Trips — AI Trip Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>✈️ My Trips</h1>
+            <p>Welcome back, <strong>{{ current_user.name }}</strong>!</p>
+        </div>
+
+        <div class="dashboard-buttons">
+            <a href="/plan" class="btn">➕ Plan New Trip</a>
+            <a href="/logout" class="btn btn-outline">🚪 Logout</a>
+        </div>
+
+        {% if trips %}
+            {% for trip in trips %}
+            <div class="trip-card">
+                <div class="trip-header">
+                    <h3>🌍 {{ trip.destination }}</h3>
+                    <span class="trip-badge">{{ trip.travel_style }}</span>
+                </div>
+                <div class="trip-details">
+                    <p>📅 {{ trip.days }} Days</p>
+                    <p>💰 {{ trip.budget }}</p>
+                </div>
+                <a href="/trip/{{ trip.id }}" class="btn btn-small">
+                    View Itinerary →
+                </a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-trips">
+                <p>😊 No trips planned yet!</p>
+                <p>Click "Plan New Trip" to get started!</p>
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Trip Plan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>✈️ Your Trip Plan</h1>
+            <p>AI generated itinerary for
+                <strong>{{ destination }}</strong>
+                — <strong>{{ days }} days</strong>
+            </p>
+        </div>
+
+        {% for day in itinerary %}
+        <div class="day-card">
+
+            <div class="day-title">Day {{ day.day }} — {{ day.highlight }}</div>
+
+            {% if day.image %}
+            <div class="day-image">
+                <img src="{{ day.image.url }}" alt="{{ day.highlight }}">
+                <p class="photo-credit">📷 {{ day.image.photographer }} on Unsplash</p>
+            </div>
+            {% endif %}
+
+            <div class="day-section">
+                <h3>🌅 Morning</h3>
+                <ol>
+                {% for item in day.morning %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ol>
+            </div>
+
+            <div class="day-section">
+                <h3>☀️ Afternoon</h3>
+                <ol>
+                {% for item in day.afternoon %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ol>
+            </div>
+
+            <div class="day-section">
+                <h3>🌙 Evening</h3>
+                <ol>
+                {% for item in day.evening %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ol>
+            </div>
+
+            <div class="day-section">
+                <h3>🍽️ Food Recommendations</h3>
+                <ol>
+                {% for item in day.food %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ol>
+            </div>
+
+            <div class="day-section">
+                <h3>💰 Estimated Costs</h3>
+                <ol>
+                {% for item in day.costs %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ol>
+            </div>
+
+            <div class="day-section tips">
+                <h3>💡 Travel Tips</h3>
+                <ol>
+                {% for item in day.tips %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+                </ol>
+            </div>
+
+        </div>
+        {% endfor %}
+
+        <a href="/" class="btn">🔄 Plan Another Trip</a>
+
+    </div>
+
+</body>
+</html>

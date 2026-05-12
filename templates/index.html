@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trip Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="header">
+            <h1>✈️ AI Trip Planner</h1>
+            <p>Enter your trip details and let AI plan your perfect journey!</p>
+        </div>
+
+        <form action="/generate" method="POST" onsubmit="showLoader()">
+            
+            <div class="form-group">
+                <label>🌍 Destination</label>
+                <input type="text" name="destination" 
+                placeholder="e.g. Goa, Paris, Manali" required>
+            </div>
+
+            <div class="form-group">
+                <label>📅 Number of Days</label>
+                <input type="number" name="days" 
+                placeholder="e.g. 5" min="1" max="30" required>
+            </div>
+
+            <div class="form-group">
+                <label>💰 Budget</label>
+                <input type="text" name="budget" 
+                placeholder="e.g. ₹20,000 or $500" required>
+            </div>
+
+            <div class="form-group">
+                <label>🎯 Travel Style</label>
+                <select name="travel_style" required>
+                    <option value="">Select your style</option>
+                    <option value="Adventure">🏄 Adventure</option>
+                    <option value="Cultural">🏛️ Cultural</option>
+                    <option value="Relaxation">🏖️ Relaxation</option>
+                    <option value="Budget">💵 Budget</option>
+                    <option value="Luxury">👑 Luxury</option>
+                    <option value="Family">👨‍👩‍👧 Family</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn">
+                🚀 Generate My Itinerary
+            </button>
+
+        </form>
+
+        <!-- Loading Animation -->
+        <div id="loader" style="display:none;">
+            <div class="loader-content">
+                <div class="spinner"></div>
+                <p>✈️ AI is planning your perfect trip...</p>
+                <p class="loader-sub">This may take a few seconds</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showLoader() {
+            document.getElementById('loader').style.display = 'block';
+            document.querySelector('form').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
