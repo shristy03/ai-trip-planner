@@ -5,6 +5,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from groq import Groq
 import requests
 import json
+import os
 
 app = Flask(__name__)
 app.secret_key = "tripplanner123"
@@ -14,8 +15,8 @@ db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 
-client = Groq(api_key="YOUR_GROQ_API_KEY")
-UNSPLASH_ACCESS_KEY = "YOUR_UNSPLASH_ACCESS_KEY"
+client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
+UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY")
 
 # ─── Database Models ───────────────────────────────────────
 
